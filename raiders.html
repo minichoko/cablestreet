@@ -1,17 +1,137 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e101b"><title>Cable Street Raiders | Pidgeon Points</title><link rel="icon" href="./icons/icon-192.png">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24160f"><title>Cable Street Raiders | Pidgeon Points</title><link rel="icon" href="./icons/icon-192.png">
 <style>
-:root{color-scheme:dark;--bg:#0e101b;--panel:#1b1d2b;--line:#494153;--gold:#d8b478;--text:#f2eadc;--muted:#bcb3bd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}.shell{max-width:1180px;margin:auto;padding:26px 22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{font-weight:bold;font-size:22px;letter-spacing:.06em;text-decoration:none}.brand small{display:block;font:12px system-ui;color:var(--gold);letter-spacing:.2em}.nav{display:flex;flex-wrap:wrap;gap:9px}.btn,.nav a{border:1px solid #62536a;background:#202131;color:var(--text);border-radius:9px;padding:10px 14px;text-decoration:none;display:inline-block}.btn.primary,.nav a.current{background:#ad8250;border-color:#ad8250;color:#14121b;font-weight:bold}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e8c389;outline-offset:3px}.hero{background:radial-gradient(ellipse at 82% 15%,#4e395b,transparent 58%),linear-gradient(130deg,#252139,#141622);border:1px solid #59465e;border-radius:20px;padding:42px 32px;margin:27px 0}.eyebrow{font:700 12px system-ui;color:var(--gold);letter-spacing:.2em;text-transform:uppercase}h1{font-size:clamp(34px,6vw,57px);margin:12px 0}h2{font-size:27px;margin:12px 0}h3{font-size:20px;margin:12px 0}.muted{color:var(--muted);font:14px/1.6 system-ui}.hero p{max-width:700px}.raids{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.raid{padding:12px 19px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text)}.raid[aria-pressed=true]{border-color:#d6b478;background:#3c3240;color:#fce5b5}.panel{background:var(--panel);border:1px solid #3e3547;border-radius:14px;padding:22px;margin:18px 0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}.search{background:#10131f;color:var(--text);border:1px solid #65566b;border-radius:9px;padding:12px;min-width:220px;max-width:100%;width:320px}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:15px 0}.stat{padding:20px;background:#232435;border:1px solid #413a4c;border-radius:12px}.stat strong{font:700 29px system-ui;color:#f2d39c}.stat span{display:block;margin-top:8px;font:13px system-ui;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #3b3544}th{font:700 12px system-ui;letter-spacing:.09em;text-transform:uppercase;color:#d2b784}td{font:14px/1.6 system-ui}.points{color:#f3cf8b;font-weight:700}.pill{display:inline-block;border:1px solid #68526c;padding:3px 8px;border-radius:50px;color:#e3c9a1;font:12px system-ui}.empty{text-align:center;padding:35px;color:var(--muted)}details{border:1px solid #484052;border-radius:12px;margin:12px 0;padding:16px;background:#171924}summary{cursor:pointer;font-weight:bold;font-size:18px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;margin:18px 0}.formgrid label{display:block;color:#e1c89d;font:13px system-ui}.formgrid input,.formgrid select{display:block;width:100%;margin-top:7px;padding:10px;background:#0f121d;color:white;border:1px solid #65566b;border-radius:7px}.notice{font:13px/1.6 system-ui;color:#d5c6ae;padding:12px 15px;border-left:3px solid #aa8557;background:#272330;margin:12px 0}.error{color:#ffbdbd}.ok{color:#badcbb}.preview{max-height:210px;overflow:auto;border:1px solid #443e4c;border-radius:8px;margin:10px 0}code{color:#e8c79b}footer{margin-top:40px;padding:20px 0;border-top:1px solid var(--line);font:12px/1.7 system-ui;color:#aaa1af}.smallbtn{background:transparent;color:#e1c6a9;border:1px solid #65566b;border-radius:8px;padding:7px 10px;font:12px system-ui} [hidden]{display:none!important}@media(max-width:600px){.shell{padding:16px}.hero{padding:27px 19px}.panel{padding:15px}table{min-width:490px}}
+:root{
+ color-scheme:dark;--wood:#24160f;--wood-dark:#110d0b;--wood-mid:#362218;
+ --gold:#e4bd76;--gold-bright:#ffdc95;--line:#85623a;--cream:#f3e5c8;
+ --parchment:#eee0bc;--ink:#3b2b1d;--muted:#c9b99d;--green:#415b3b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(199,114,39,.2),transparent 580px),
+ repeating-linear-gradient(90deg,transparent 0 64px,rgba(0,0,0,.12) 65px 68px,transparent 69px 142px),
+ linear-gradient(90deg,#130e0c,#332119 14%,#1b140f 50%,#332119 86%,#130e0c);
+ background-attachment:fixed}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(240,191,113,.025) 6px,transparent 7px 18px)}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+.shell{max-width:1260px;margin:0 auto;padding:24px clamp(14px,3vw,34px) 42px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+ background:linear-gradient(180deg,#513520,#25170f);border:3px ridge #a47b44;border-radius:12px;
+ box-shadow:inset 0 0 0 2px #27160e,0 10px 24px #080604bb;
+ padding:17px 24px;margin-bottom:21px}
+.brand{text-decoration:none;font-size:clamp(20px,3.3vw,33px);font-weight:bold;letter-spacing:.065em;
+ text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 3px #110805,0 0 15px #ae6128}
+.brand small{display:block;color:#eed1a1;font:700 11px/1.8 system-ui,sans-serif;letter-spacing:.24em}
+.nav{display:flex;flex-wrap:wrap;gap:10px}
+.btn,.nav a{display:inline-block;text-decoration:none;border:1px solid #aa814b;border-radius:6px;
+ background:linear-gradient(180deg,#685033,#342315);color:#fff1cd;
+ padding:11px 16px;box-shadow:inset 0 1px #e3b87570,0 3px #140b06;
+ font:700 13px/1.2 system-ui,sans-serif}
+.btn:hover,.nav a:hover,.smallbtn:hover{filter:brightness(1.17)}
+.btn.primary,.nav a.current{color:#2e1b0e;background:linear-gradient(180deg,#ffe4a0,#c99a50);border-color:#f6cb75}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+ outline:3px solid #fff0a5;outline-offset:3px}
+.hero{position:relative;overflow:hidden;isolation:isolate;border:5px ridge #a67d48;border-radius:16px;
+ min-height:300px;display:flex;align-items:center;margin:0 0 22px;padding:48px clamp(24px,5vw,68px);
+ background:
+ radial-gradient(circle at 81% 25%,#efb0569e 0 7%,#a75e2540 18%,transparent 42%),
+ linear-gradient(90deg,#20150ff2 0%,#302013dd 55%,#261910af 100%),
+ repeating-linear-gradient(90deg,#402a1b 0 44px,#291b13 45px 48px);
+ box-shadow:0 12px 28px #080502bb,inset 0 0 0 2px #24130e}
+.hero:before{content:'✦';position:absolute;right:5%;top:12%;color:#e6b96b88;font-size:190px;
+ text-shadow:0 0 24px #e68a40;line-height:1;z-index:-1}
+.hero:after{content:'';position:absolute;inset:11px;border:1px solid #c3955480;border-radius:9px;pointer-events:none}
+.hero-inner{max-width:820px;position:relative;z-index:1}
+.hero .eyebrow{display:inline-block;letter-spacing:.24em;background:#21150ab8;padding:8px 11px;border:1px solid #8e693d}
+h1{font-size:clamp(38px,6.1vw,68px);line-height:1.04;margin:18px 0 15px;color:var(--gold-bright);
+ text-shadow:0 3px 4px #160903,0 0 22px #ac5824}
+.hero p{max-width:720px;font-size:clamp(15px,1.8vw,19px);line-height:1.65;color:#f5e5cb}
+.hero strong{color:#ffe0a0}
+.hero-crest{position:absolute;right:8%;top:23%;border-radius:50%;width:162px;height:162px;
+ border:6px double #f5ca7a;background:radial-gradient(circle,#79572e,#3b2114 70%);
+ box-shadow:0 0 0 7px #23150d,0 0 35px #eaa44f77;display:grid;place-items:center;
+ font-size:76px;color:#ffdc93;transform:rotate(-9deg)}
+.eyebrow{font:800 11px/1.5 system-ui,sans-serif;color:#f6d69c;letter-spacing:.18em;text-transform:uppercase}
+h2{font-size:clamp(25px,3.3vw,34px);line-height:1.2;color:#fff0ce;margin:10px 0 12px}
+h3{font-size:21px;color:#f5d69c;margin:12px 0}
+.guild-ribbon{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;
+ margin:22px 0 12px;color:#ffdeb0;font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.guild-ribbon span{border-bottom:1px solid #ab8149;border-top:1px solid #ab8149;padding:7px 14px}
+.raids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 20px}
+.raid{position:relative;min-height:74px;padding:15px 10px;border:2px solid #87623d;border-radius:10px;
+ background:linear-gradient(130deg,#4c3322,#1d1612);color:#e8c99a;
+ box-shadow:inset 0 0 0 2px #21150f,0 5px 13px #09060391;font:700 clamp(13px,1.8vw,18px) Georgia,serif}
+.raid:first-child:before{content:'♜ ';color:#d39d65}
+.raid:nth-child(2):before{content:'⚒ ';color:#d5a967}
+.raid:nth-child(3):before{content:'♣ ';color:#98b979}
+.raid[aria-pressed=true]{color:#fff2ce;border-color:#f5cf7a;
+ background:linear-gradient(130deg,#79502f,#372317);box-shadow:inset 0 0 0 2px #a8804b,0 0 17px #e59b4080}
+.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0}
+.stat{position:relative;padding:19px;border:2px ridge #866038;border-radius:8px;
+ background:linear-gradient(135deg,#402a1c,#261913);
+ box-shadow:inset 0 0 0 1px #bb86543a,0 6px 12px #08050399;text-align:center}
+.stat strong{font:800 clamp(25px,3vw,37px)/1.2 system-ui,sans-serif;color:#ffe1a0}
+.stat span{display:block;color:#d9c6a9;font:12px/1.5 system-ui,sans-serif;margin-top:8px}
+.panel{position:relative;margin:20px 0;padding:clamp(17px,2.5vw,29px);
+ background:
+ repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px 6px),
+ linear-gradient(140deg,#493222,#261a13 65%,#332219);
+ border:3px ridge #a87d45;border-radius:12px;
+ box-shadow:0 9px 23px #090503a8,inset 0 0 0 2px #21150d}
+.panel:before,.panel:after{content:'◆';position:absolute;color:#a98855;font-size:10px;top:8px}
+.panel:before{left:10px}.panel:after{right:10px}
+.muted{color:var(--muted);font:14px/1.6 system-ui,sans-serif}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.search{width:min(360px,100%);min-width:220px;padding:12px 14px;border:1px solid #bc925c;border-radius:6px;
+ background:#170f0b;color:#fff3d4;font:14px system-ui,sans-serif}
+.search::placeholder{color:#baa98e}
+.tablewrap{overflow-x:auto;border:2px solid #8c6438;border-radius:7px;box-shadow:0 4px 12px #1b100b9a}
+table{width:100%;border-collapse:collapse;min-width:650px;background:var(--parchment);color:var(--ink)}
+th{background:#533823;color:#f7d99f;font:800 12px/1.4 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #bca781}
+td{font:14px/1.55 system-ui,sans-serif}
+tbody tr:nth-child(even){background:#e2d0a9}
+tbody tr:hover{background:#f9edce}
+td summary{color:#543317;font-size:14px}
+td details{background:transparent;border:0;margin:0;padding:0;box-shadow:none}
+td details ul{padding:10px 0 4px 18px;line-height:1.8}
+.points{font-weight:800;color:#7a4516}
+.empty{text-align:center;padding:30px;color:#ebd1ac;font:14px system-ui,sans-serif}
+details{margin:13px 0;padding:15px;border:1px solid #a87c48;border-radius:8px;
+ background:linear-gradient(140deg,#342316,#1c140f)}
+summary{cursor:pointer;color:#f4d493;font-size:18px;font-weight:bold}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;align-items:end;margin:18px 0}
+.formgrid label{display:block;color:#efd09d;font:13px/1.6 system-ui,sans-serif}
+.formgrid input,.formgrid select{display:block;width:100%;margin-top:7px;padding:11px;
+ border:1px solid #a78251;border-radius:5px;background:#1a110c;color:#fff5da}
+.notice{font:13px/1.65 system-ui,sans-serif;border-left:4px solid #dab16b;
+ background:#21160ecc;padding:12px 15px;color:#f1ddba;margin:12px 0}
+.error{color:#ffbcb4}.ok{color:#d5f3c6}
+.preview{max-height:210px;overflow:auto;border:1px solid #a87c48;border-radius:7px;margin:10px 0}
+code{color:#ffe0a4;font-family:ui-monospace,SFMono-Regular,monospace}
+.smallbtn{border:1px solid #b18b5f;border-radius:6px;padding:8px 10px;background:#3e281b;
+ color:#f8dfaf;font:700 12px system-ui,sans-serif}
+footer{text-align:center;margin-top:34px;padding:24px 0;border-top:2px solid #8b6438;color:#d8b992;
+ font:12px/1.7 system-ui,sans-serif}
+[hidden]{display:none!important}
+@media(max-width:850px){.hero-crest{right:4%;opacity:.18}.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shell{padding:12px}.top{padding:15px}.hero{padding:30px 19px;min-height:0}.hero-crest{display:none}
+ .raids{grid-template-columns:1fr;gap:8px}.raid{min-height:52px}.panel{padding:17px}
+ .statgrid{gap:8px}.stat{padding:13px 7px}.guild-ribbon{letter-spacing:.09em}}
+@media(prefers-reduced-motion:no-preference){.btn,.raid,.nav a{transition:filter .15s,transform .15s}.raid:hover{transform:translateY(-2px)}}
 </style></head>
-<body><div class="shell"><header class="top"><a class="brand" href="./raiders.html">⚔ CABLE STREET <small>RAIDERS · GUILD LEDGER</small></a><nav class="nav"><a class="current" href="./raiders.html" aria-current="page">Raiders</a><a href="./index.html">↗ Cable Street Lore</a></nav></header>
-<section class="hero"><div class="eyebrow">Guild raid rewards</div><h1>Pidgeon Points</h1><p>Keep track of soft-reservation points and awarded loot across all three raids. Every eligible weekly reservation adds <strong>+5 points</strong>. When a character receives an item, <strong>only that character’s points for that exact item</strong> reset to <strong>0</strong>. Other items and raids are unaffected.</p></section>
+<body><div class="shell"><header class="top"><a class="brand" href="./raiders.html">⚔ CABLE STREET RAIDERS <small>THE GUILD HALL · PIDGEON POINTS LEDGER</small></a><nav class="nav"><a class="current" href="./raiders.html" aria-current="page">⚔ Raiders</a><a href="./index.html">📖 Cable Street Lore</a></nav></header>
+<section class="hero" aria-labelledby="guildHeroTitle"><div class="hero-inner"><div class="eyebrow">✦ Welcome to the Guild Hall ✦</div><h1 id="guildHeroTitle">Pidgeon Points</h1><p>Pull up a chair by the hearth and consult the guild ledger. Each weekly soft reservation earns <strong>+5 points for that character and item</strong>. When loot is awarded, <strong>only that exact character–item balance in that raid</strong> returns to zero. Your other prizes and raids keep their points.</p></div><div class="hero-crest" aria-hidden="true">⚔</div></section><div class="guild-ribbon" aria-hidden="true"><span>✦ Honor</span><span>✦ Treasure</span><span>✦ Adventure</span></div>
 <nav class="raids" aria-label="Choose a raid"><button class="raid" data-raid="Onyxia" aria-pressed="true">Onyxia</button><button class="raid" data-raid="Barrows Deep" aria-pressed="false">Barrows Deep</button><button class="raid" data-raid="Mount Hyjal" aria-pressed="false">Mount Hyjal</button></nav>
 <section class="statgrid"><div class="stat"><strong id="playersStat">0</strong><span>Characters with history</span></div><div class="stat"><strong id="pointsStat">0</strong><span>Current points total</span></div><div class="stat"><strong id="lootStat">0</strong><span>Items awarded</span></div><div class="stat"><strong id="weeksStat">0</strong><span>Reservation weeks</span></div></section>
-<section class="panel"><div class="toolbar"><div><div class="eyebrow">Current standings</div><h2 id="raidTitle">Onyxia</h2></div><input id="search" class="search" type="search" placeholder="Search character or item…" aria-label="Search characters and items"></div><p class="muted">Each row is a character + item balance. Search character or item names; expand a character row to see its history for that item.</p><div class="tablewrap"><table><thead><tr><th>Character</th><th>Item</th><th>Pidgeon points</th><th>Reservations</th><th>Loot received</th><th>Most recent activity</th></tr></thead><tbody id="standings"></tbody></table></div><div id="emptyStandings" class="empty" hidden>No records yet for this raid. Import a reservation or loot file below.</div></section>
-<section class="panel"><div class="eyebrow">Loot history</div><h2>Awarded Items</h2><p class="muted">Search above also filters this loot history.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Character</th><th>Item</th><th>Points after award</th></tr></thead><tbody id="lootRows"></tbody></table></div><div class="empty" id="emptyLoot" hidden>No matching loot records.</div></section>
+<section class="panel"><div class="toolbar"><div><div class="eyebrow">✦ Guild Ledger · Current Standings</div><h2 id="raidTitle">Onyxia</h2></div><input id="search" class="search" type="search" placeholder="Search character or item…" aria-label="Search characters and items"></div><p class="muted">Each row is a character + item balance. Search character or item names; expand a character row to see its history for that item.</p><div class="tablewrap"><table><thead><tr><th>Character</th><th>Item</th><th>Pidgeon points</th><th>Reservations</th><th>Loot received</th><th>Most recent activity</th></tr></thead><tbody id="standings"></tbody></table></div><div id="emptyStandings" class="empty" hidden>No records yet for this raid. Import a reservation or loot file below.</div></section>
+<section class="panel"><div class="eyebrow">✦ Treasury Records · Loot History</div><h2>Awarded Items</h2><p class="muted">Search above also filters this loot history.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Character</th><th>Item</th><th>Points after award</th></tr></thead><tbody id="lootRows"></tbody></table></div><div class="empty" id="emptyLoot" hidden>No matching loot records.</div></section>
 <section class="panel"><div class="notice" id="mode">Checking data connection…</div><p class="muted" id="sync" role="status"></p><p class="muted" id="publicStatus" role="status"></p></section>
-<section class="panel" id="adminAuth" hidden><div class="eyebrow">Protected admin login</div><h2>Raiders administrator</h2><form id="loginForm" class="formgrid"><label>Email<input id="adminEmail" type="email" autocomplete="username" required></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label><button id="loginBtn" class="btn primary" type="submit">Sign in</button></form><div id="signedIn" hidden><p id="signedInMessage" class="muted"></p><button class="btn" id="logoutBtn" type="button">Sign out</button></div></section>
-<section class="panel" id="manage"><div class="eyebrow">Raiders administration</div><h2>Weekly imports</h2><div id="adminTools"><details><summary>Import Softres.it reservations (+5 per character and item)</summary><p class="muted">Upload a CSV with both a character column (<code>Name</code>, <code>Character</code> or <code>Player</code>) and an item column (<code>Item</code>, <code>Reserved Item</code> or <code>Softres</code>). A character can earn +5 for each distinct reserved item, once per weekly import. We recommend <code>Character,Item</code> headers if you need to reformat the Softres.it export.</p><div class="formgrid"><label>Raid week / date<input type="date" id="reserveDate"></label><label>Softres CSV file<input type="file" id="reserveFile" accept=".csv,.txt,text/csv,text/plain"></label></div><div id="reservePreview" class="muted" aria-live="polite">Select a file to preview it before importing.</div><button id="reserveApply" class="btn primary" disabled>Confirm +5 points import</button></details>
+<section class="panel" id="adminAuth" hidden><div class="eyebrow">✦ Guild Officers Only</div><h2>Raiders administrator</h2><form id="loginForm" class="formgrid"><label>Email<input id="adminEmail" type="email" autocomplete="username" required></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label><button id="loginBtn" class="btn primary" type="submit">Sign in</button></form><div id="signedIn" hidden><p id="signedInMessage" class="muted"></p><button class="btn" id="logoutBtn" type="button">Sign out</button></div></section>
+<section class="panel" id="manage"><div class="eyebrow">✦ Guild Quartermaster · Raiders Administration</div><h2>Weekly imports</h2><div id="adminTools"><details><summary>Import Softres.it reservations (+5 per character and item)</summary><p class="muted">Upload a CSV with both a character column (<code>Name</code>, <code>Character</code> or <code>Player</code>) and an item column (<code>Item</code>, <code>Reserved Item</code> or <code>Softres</code>). A character can earn +5 for each distinct reserved item, once per weekly import. We recommend <code>Character,Item</code> headers if you need to reformat the Softres.it export.</p><div class="formgrid"><label>Raid week / date<input type="date" id="reserveDate"></label><label>Softres CSV file<input type="file" id="reserveFile" accept=".csv,.txt,text/csv,text/plain"></label></div><div id="reservePreview" class="muted" aria-live="polite">Select a file to preview it before importing.</div><button id="reserveApply" class="btn primary" disabled>Confirm +5 points import</button></details>
 <details><summary>Import awarded loot (reset only the awarded item)</summary><p class="muted">Upload a CSV with columns <code>Character,Item,Date</code> (or <code>Player,Item,Date</code>). Date is optional if selected below. Import events are applied in chronological order across reservations and awards. Each loot award resets only the recipient’s points for that specific item in this raid.</p><div class="formgrid"><label>Default loot award date<input type="date" id="lootDate"></label><label>Loot CSV file<input type="file" id="lootFile" accept=".csv,.txt,text/csv,text/plain"></label></div><div id="lootPreview" class="muted" aria-live="polite">Select a file to preview it before importing.</div><button id="lootApply" class="btn primary" disabled>Confirm loot awards import</button></details>
 <details><summary>Back up, restore, or manage imports</summary><p class="muted">Download all raid data as JSON. Restore from a previously exported backup to transfer this ledger to another browser. Restoring replaces the existing browser ledger in local prototype mode. Shared-database restore is intentionally disabled to prevent duplicate imports.</p><p><button class="btn" id="exportBtn">Download JSON backup</button></p><label class="muted">Restore JSON backup <input id="restoreFile" type="file" accept=".json,application/json"></label><h3>Imported batches for this raid</h3><div id="batchList"></div></details></div><p class="muted" id="status" role="status" aria-live="polite"></p></section>
 <footer>Cable Street Raiders · Separate from the Chronicles · Unofficial World of Warcraft community project</footer></div>
