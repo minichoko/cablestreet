@@ -1,12 +1,12 @@
 {
-  "name": "Cable Street: Chronicles of Azeroth",
+  "name": "Cable Street Lore | The Living Storybook",
   "short_name": "Cable Street",
-  "description": "Read the daily stories of Cable Street.",
+  "description": "The chronicles of Cable Street",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0e101b",
-  "theme_color": "#0e101b",
+  "background_color": "#24412b",
+  "theme_color": "#24412b",
   "icons": [
     {
       "src": "./icons/icon-192.png",

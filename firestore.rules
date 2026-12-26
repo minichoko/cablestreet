@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function isAdmin() {
+   return request.auth != null &&
+     exists(/databases/$(database)/documents/raiders_admins/$(request.auth.uid)) &&
+     get(/databases/$(database)/documents/raiders_admins/$(request.auth.uid)).data.enabled == true;
+  }
+  function validBatch() {
+   return request.resource.data.keys().hasOnly(['type','raid','date','source','entries','createdAt']) &&
+     request.resource.data.type in ['reserve','loot'] &&
+     request.resource.data.raid in ['Onyxia','Barrows Deep','Mount Hyjal'] &&
+     request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+     request.resource.data.source is string && request.resource.data.source.size() <= 180 &&
+     request.resource.data.createdAt is string && request.resource.data.createdAt.size() <= 40 &&
+     request.resource.data.entries is list && request.resource.data.entries.size() > 0 && request.resource.data.entries.size() <= 1000;
+  }
+  match /raiders_batches/{batchId} {
+   allow read: if true;
+   allow create: if isAdmin() && validBatch() && (
+    (request.resource.data.type == 'reserve' && (
+       (request.resource.data.raid == 'Onyxia' && batchId == 'reserve_onyxia_' + request.resource.data.date) ||
+       (request.resource.data.raid == 'Barrows Deep' && batchId == 'reserve_barrows-deep_' + request.resource.data.date) ||
+       (request.resource.data.raid == 'Mount Hyjal' && batchId == 'reserve_mount-hyjal_' + request.resource.data.date)
+    )) ||
+    (request.resource.data.type == 'loot' && batchId.matches('^loot_[0-9a-f]{64}$'))
+   );
+   allow delete: if isAdmin();
+   allow update: if false;
+  }
+  match /raiders_admins/{uid} {
+   allow read: if request.auth != null && request.auth.uid == uid;
+   allow write: if false;
+  }
+  match /{document=**} {allow read, write: if false;}
+ }
+}
