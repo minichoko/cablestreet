@@ -115,7 +115,8 @@ function mappingUI(type,raw){
     select.value=String(selected);label.appendChild(select);group.appendChild(label);return select;
   }
   const opts=headers.map((value,i)=>({value:i,label:(i+1)+': '+(clean(value)||'(unnamed column)')}));
-  const n=selector('Character / player',opts,auto?.name??head(headers,'name')??0);
+  const detectedName=auto?.name??head(headers,'name');
+  const n=selector('Character / player',opts,detectedName>=0?detectedName:0);
   const itemIndex=auto?.item??head(headers,'item');
   const it=selector('Reserved item / awarded item',opts,itemIndex>=0?itemIndex:Math.min(1,headers.length-1));
   let dt=null;
