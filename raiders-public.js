@@ -30,6 +30,20 @@ function calculate(which){
 function td(tr,value,cls){
  const cell=document.createElement('td');cell.textContent=value;if(cls)cell.className=cls;tr.appendChild(cell);return cell;
 }
+
+function renderActivity(){
+ const root=$('recentUpdates');if(!root)return;
+ root.replaceChildren();
+ const history=batches.filter(b=>b.raid===raid).slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ if(!history.length){const li=document.createElement('li');li.textContent='No imports for this raid yet.';root.appendChild(li);return;}
+ for(const b of history){
+   const li=document.createElement('li'),strong=document.createElement('strong');
+   strong.textContent=b.type==='reserve'?'📜 Reservations':'🎁 Loot awarded';
+   li.appendChild(strong);
+   li.appendChild(document.createTextNode(' · '+b.date+' · '+b.entries.length+' records'));
+   root.appendChild(li);
+ }
+}
 function render(){
  document.querySelectorAll('.raid').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.raid===raid)));
  $('raidTitle').textContent=raid;
@@ -51,7 +65,7 @@ function render(){
  $('lootRows').replaceChildren();
  const awards=result.loot.filter(x=>norm(x.name).includes(q)||norm(x.item).includes(q)).reverse();
  for(const e of awards){const tr=document.createElement('tr');td(tr,e.date);td(tr,e.name);td(tr,e.item);td(tr,'0');$('lootRows').appendChild(tr);}
- $('emptyLoot').hidden=awards.length>0;
+ $('emptyLoot').hidden=awards.length>0;renderActivity();
 }
 async function initialize(){
  const cfg=window.CABLE_RAIDERS_FIREBASE_CONFIG;
