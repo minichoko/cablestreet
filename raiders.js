@@ -130,6 +130,80 @@ function calculate(which){const ledger=new Map(),loot=[];for(const e of events(w
 function td(tr,value,cls){const t=document.createElement('td');t.textContent=value;if(cls)t.className=cls;tr.appendChild(t);return t;}
 function render(){document.querySelectorAll('.raid').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.raid===raid)));$('raidTitle').textContent=raid;const result=calculate(raid),m=result.members,q=norm($('search').value);$('playersStat').textContent=new Set(m.map(x=>norm(x.name))).size;$('pointsStat').textContent=m.reduce((n,x)=>n+x.points,0);$('lootStat').textContent=result.loot.length;$('weeksStat').textContent=new Set(data.batches.filter(b=>b.raid===raid&&b.type==='reserve').map(b=>b.date)).size;const visible=m.filter(x=>norm(x.name).includes(q)||norm(x.item).includes(q)).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));$('standings').replaceChildren();for(const v of visible){const tr=document.createElement('tr');const cell=td(tr,'');const det=document.createElement('details');const sum=document.createElement('summary');sum.textContent=v.name;det.appendChild(sum);const ul=document.createElement('ul');for(const h of v.history){const li=document.createElement('li');li.textContent=h.date+' · '+(h.type==='reserve'?'+5 reservation':'Item awarded; points reset')+' · Balance '+h.points;ul.appendChild(li);}det.appendChild(ul);cell.appendChild(det);td(tr,v.item);td(tr,v.points,'points');td(tr,v.reserves);td(tr,v.loot);td(tr,v.last);$('standings').appendChild(tr);}$('emptyStandings').hidden=visible.length>0;$('lootRows').replaceChildren();const awards=result.loot.filter(x=>norm(x.name).includes(q)||norm(x.item).includes(q)).reverse();for(const e of awards){const tr=document.createElement('tr');td(tr,e.date);td(tr,e.name);td(tr,e.item);td(tr,'0');$('lootRows').appendChild(tr);}$('emptyLoot').hidden=awards.length>0;renderBatches();}
 function renderBatches(){const root=$('batchList');root.replaceChildren();const batches=data.batches.filter(b=>b.raid===raid).slice().reverse();if(!batches.length){root.textContent='No imports for this raid.';return;}for(const b of batches){const p=document.createElement('p');p.className='muted';p.append(b.date+' · '+(b.type==='reserve'?'Reservations':'Loot')+' · '+b.entries.length+' entries · '+(b.source||'Import')+' ');if(isAdmin){const btn=document.createElement('button');btn.className='smallbtn';btn.textContent='Remove import';btn.addEventListener('click',async()=>{if(!confirm('Remove this import? All points will be recalculated.'))return;btn.disabled=true;try{if(remote)await remote.remove(b.id);else{const old=data.batches;data.batches=old.filter(x=>x.id!==b.id);if(!save()){data.batches=old;return;}render();}status('Import removed.');}catch(e){status('Deletion failed: '+e.message,true);}finally{btn.disabled=false;}});p.appendChild(btn);}root.appendChild(p);}}
+
+let maintenanceBusy=false;
+const maintenanceBox=()=> $('maintenanceStatus');
+function maintenanceStatus(message,error=false){
+  const el=maintenanceBox();if(!el)return;
+  el.textContent=message;el.className=error?'muted error':'muted ok';
+}
+function maintenanceTargets(){
+  const target=$('wipeScope')?.value||'record',character=clean($('wipeCharacter')?.value),item=clean($('wipeItem')?.value);
+  if(target==='all')return {scope:target,label:'ALL raids, characters, reservations, and loot records',batches:data.batches.map(b=>({...b,entries:b.entries.slice()})),character,item};
+  if(target==='raid')return {scope:target,label:'all records in '+raid,batches:data.batches.filter(b=>b.raid===raid),character,item};
+  if(!character)return {scope:target,label:'',batches:[],character,item};
+  const match=e=>norm(e.name)===norm(character)&&(target==='character'||norm(e.item)===norm(item));
+  const affected=data.batches.filter(b=>b.raid===raid&&b.entries.some(match));
+  return {scope:target,label:character+(target==='record'?' / '+item:' (all items)')+' in '+raid,batches:affected,character,item,match};
+}
+function maintenancePreview(){
+  const el=$('wipePreview');if(!el)return;
+  const scope=$('wipeScope').value,details=$('wipeDetails');
+  details.hidden=scope==='all'||scope==='raid';
+  $('wipeItemLabel').hidden=scope!=='record';
+  const t=maintenanceTargets();
+  if((scope==='character'||scope==='record')&&!t.character){el.textContent='Enter the exact character name to see matching records.';return;}
+  if(scope==='record'&&!t.item){el.textContent='Enter the exact item name as shown in the ledger.';return;}
+  const count=t.match?t.batches.reduce((n,b)=>n+b.entries.filter(t.match).length,0):t.batches.reduce((n,b)=>n+b.entries.length,0);
+  el.textContent=count+' matching reservation/loot events across '+t.batches.length+' import batches. Removing them recalculates points from the remaining history.';
+}
+async function deleteMatching(){
+  if(!isAdmin||maintenanceBusy)return;
+  const t=maintenanceTargets();
+  if((t.scope==='record'&&!t.item)||(t.scope!=='raid'&&t.scope!=='all'&&!t.character))return maintenanceStatus('Enter an exact character and item before proceeding.',true);
+  if(!t.batches.length)return maintenanceStatus('No matching records found.',true);
+  const eventCount=t.match?t.batches.reduce((n,b)=>n+b.entries.filter(t.match).length,0):t.batches.reduce((n,b)=>n+b.entries.length,0);
+  const phrase=t.scope==='all'?'DELETE ALL':t.scope==='raid'?'DELETE '+raid:'DELETE '+t.character;
+  const typed=prompt('DANGER: This will permanently remove '+eventCount+' records from '+t.label+'.\nA backup will download automatically.\nType exactly "'+phrase+'" to continue:');
+  if(typed!==phrase){maintenanceStatus('Deletion cancelled; no records changed.');return;}
+  if(!confirm('Final confirmation: delete '+eventCount+' events? Points and loot history will be recalculated. This cannot be undone automatically.'))return;
+  maintenanceBusy=true;$('wipeApply').disabled=true;
+  const backup={version:2,batches:data.batches.map(b=>({...b,entries:b.entries.map(e=>({...e}))}))};
+  const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+  download('cable-street-backup-before-deletion-'+stamp+'.json',JSON.stringify(backup,null,2));
+  maintenanceStatus('Backup downloaded. Processing deletion…');
+  try{
+    if(remote){
+      // Rules protect administrator writes, but intentionally disallow updates.
+      // To keep unrelated events, delete an affected batch and recreate its surviving entries.
+      // Each batch is restored best-effort if recreation fails.
+      for(const b of t.batches){
+        const surviving=t.match?b.entries.filter(e=>!t.match(e)):[];
+        const replacement={type:b.type,raid:b.raid,date:b.date,source:b.source||'Import',entries:surviving,createdAt:b.createdAt||new Date().toISOString()};
+        await remote.remove(b.id);
+        if(surviving.length){
+          try{await remote.add(b.id,replacement);}
+          catch(error){
+            try{await remote.add(b.id,{type:b.type,raid:b.raid,date:b.date,source:b.source||'Import',entries:b.entries,createdAt:b.createdAt||new Date().toISOString()});}
+            catch(restoreError){throw Error('Could not restore batch '+b.id+'. Use the downloaded backup. Original error: '+error.message+'; rollback error: '+restoreError.message);}
+            throw Error('Could not rewrite batch '+b.id+'. The original batch was restored. '+error.message);
+          }
+        }
+      }
+    }else{
+      const changed=data.batches.flatMap(b=>{
+        if(!t.batches.some(a=>a.id===b.id))return [b];
+        const remain=t.match?b.entries.filter(e=>!t.match(e)):[];
+        return remain.length?[{...b,entries:remain}]:[];
+      });
+      const previous=data;data={version:2,batches:changed};
+      if(!save()){data=previous;throw Error('Could not save local changes.');}
+    }
+    maintenanceStatus('Deleted '+eventCount+' events. The remaining points and loot history will reflect the change.');
+    $('wipeCharacter').value='';$('wipeItem').value='';render();maintenancePreview();
+  }catch(error){maintenanceStatus('Deletion stopped: '+error.message+' Review the backup and remaining records before retrying.',true);}
+  finally{maintenanceBusy=false;$('wipeApply').disabled=!isAdmin;}
+}
 async function fileChange(type,mapping){
   pending[type]=null;$(type+'Apply').disabled=true;
   const file=$(type+'File').files[0];
@@ -150,7 +224,7 @@ async function documentId(p){if(p.type==='reserve')return 'reserve_'+p.raid.toLo
 async function apply(type){const p=pending[type];if(!p||!isAdmin)return;if(p.type==='reserve'&&data.batches.some(b=>b.raid===p.raid&&b.type==='reserve'&&b.date===p.date)){status('A reservation import already exists for this raid and date. Remove it before replacing.',true);return;}const button=$(type+'Apply');button.disabled=true;try{const id=await documentId(p);if(data.batches.some(b=>b.id===id))throw Error('Duplicate import.');if(remote)await remote.add(id,p);else{data.batches.push({...p,id});if(!save()){data.batches.pop();return;}render();}pending[type]=null;$(type+'File').value='';$(type+'Mapping')?.replaceChildren();$(type+'Preview').textContent='Import complete.';status('Imported '+p.entries.length+' records.');}catch(e){status('Import failed: '+e.message,true);button.disabled=false;}}
 function download(name,contents){const u=URL.createObjectURL(new Blob([contents],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
 async function restore(){const f=$('restoreFile').files[0];if(!f)return;try{if(remote)throw Error('Shared-database restore is disabled to prevent duplicate records.');const v=JSON.parse(await f.text());if(v.version!==2||!Array.isArray(v.batches)||v.batches.length>10000||!v.batches.every(b=>RAIDS.includes(b.raid)&&['reserve','loot'].includes(b.type)&&validDate(b.date)&&Array.isArray(b.entries)&&b.entries.length>0&&b.entries.length<=1000&&b.entries.every(e=>typeof e.name==='string'&&typeof e.item==='string'&&e.name.length>0&&e.item.length>0&&(b.type==='reserve'||validDate(e.date)))))throw Error('Invalid v2 Raiders backup.');if(!confirm('Replace ALL local Raiders records?'))return;const old=data;data=v;if(!save()){data=old;return;}render();status('Backup restored.');}catch(e){status(e.message,true);}finally{$('restoreFile').value='';}}
-function setAdmin(v){isAdmin=v;$('manage').hidden=!v;$('adminAuth').hidden=!configured;$('adminTools').hidden=!v;for(const t of ['reserve','loot'])$(t+'Apply').disabled=!v||!pending[t];render();}
+function setAdmin(v){isAdmin=v;if($('wipeApply'))$('wipeApply').disabled=!v||maintenanceBusy;$('manage').hidden=!v;$('adminAuth').hidden=!configured;$('adminTools').hidden=!v;for(const t of ['reserve','loot'])$(t+'Apply').disabled=!v||!pending[t];render();}
 async function initFirebase(){if(!configured){$('mode').textContent='Local prototype · Changes only visible in this browser';$('adminAuth').hidden=true;setAdmin(true);return;}setAdmin(false);$('mode').textContent='Connecting to shared Firebase database…';try{const [appLib,fireLib,authLib]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=appLib.initializeApp(cfg),db=fireLib.getFirestore(app),auth=authLib.getAuth(app);remote={add:(id,p)=>fireLib.setDoc(fireLib.doc(db,'raiders_batches',id),{...p,createdAt:new Date().toISOString()}),remove:id=>fireLib.deleteDoc(fireLib.doc(db,'raiders_batches',id))};data=blank();render();fireLib.onSnapshot(fireLib.collection(db,'raiders_batches'),snap=>{data={version:2,batches:snap.docs.map(d=>({...d.data(),id:d.id})).filter(b=>RAIDS.includes(b.raid)&&['reserve','loot'].includes(b.type)&&Array.isArray(b.entries))};render();$('sync').textContent=snap.metadata.fromCache?'Showing cached data':'Standings synchronized';},e=>{status('Shared standings unavailable: '+e.message,true);$('sync').textContent='Synchronization error';});$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;try{await authLib.signInWithEmailAndPassword(auth,$('adminEmail').value,$('adminPassword').value);$('adminPassword').value='';}catch(err){status('Login failed: '+err.message,true);}finally{$('loginBtn').disabled=false;}});$('logoutBtn').addEventListener('click',()=>authLib.signOut(auth));authLib.onAuthStateChanged(auth,async user=>{if(!user){setAdmin(false);$('loginForm').hidden=false;$('signedIn').hidden=true;return;}let canAdmin=false;try{const d=await fireLib.getDoc(fireLib.doc(db,'raiders_admins',user.uid));canAdmin=d.exists()&&d.data().enabled===true;}catch(e){status('Cannot verify administrator rights: '+e.message,true);}setAdmin(canAdmin);$('loginForm').hidden=true;$('signedIn').hidden=false;$('signedInMessage').textContent=canAdmin?'Administrator: '+user.email:'Signed in without administrator privileges';});}catch(e){setAdmin(false);$('mode').textContent='Firebase not connected';status('Firebase initialization failed: '+e.message,true);}}
-const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');$('reserveDate').value=today;$('lootDate').value=today;document.querySelectorAll('.raid').forEach(el=>el.addEventListener('click',()=>{raid=el.dataset.raid;pending={reserve:null,loot:null};for(const t of ['reserve','loot']){$(t+'File').value='';$(t+'Preview').textContent='Select a CSV file to preview it.';$(t+'Mapping')?.replaceChildren();$(t+'Apply').disabled=true;}render();}));$('search').addEventListener('input',render);for(const t of ['reserve','loot']){$(t+'File').addEventListener('change',()=>fileChange(t));$(t+'Date').addEventListener('change',()=>{if($(t+'File').files[0])fileChange(t);});$(t+'Apply').addEventListener('click',()=>apply(t));}$('exportBtn').addEventListener('click',()=>download('cable-street-raiders-v2-backup.json',JSON.stringify(data,null,2)));$('restoreFile').addEventListener('change',restore);render();initFirebase();
+const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');$('reserveDate').value=today;$('lootDate').value=today;document.querySelectorAll('.raid').forEach(el=>el.addEventListener('click',()=>{raid=el.dataset.raid;pending={reserve:null,loot:null};for(const t of ['reserve','loot']){$(t+'File').value='';$(t+'Preview').textContent='Select a CSV file to preview it.';$(t+'Mapping')?.replaceChildren();$(t+'Apply').disabled=true;}maintenancePreview();render();}));$('search').addEventListener('input',render);for(const t of ['reserve','loot']){$(t+'File').addEventListener('change',()=>fileChange(t));$(t+'Date').addEventListener('change',()=>{if($(t+'File').files[0])fileChange(t);});$(t+'Apply').addEventListener('click',()=>apply(t));}$('exportBtn').addEventListener('click',()=>download('cable-street-raiders-v2-backup.json',JSON.stringify(data,null,2)));$('restoreFile').addEventListener('change',restore);if($('wipeScope')){$('wipeScope').addEventListener('change',maintenancePreview);$('wipeCharacter').addEventListener('input',maintenancePreview);$('wipeItem').addEventListener('input',maintenancePreview);$('wipeApply').addEventListener('click',deleteMatching);maintenancePreview();}render();initFirebase();
 })();
