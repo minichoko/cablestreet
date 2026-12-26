@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><base href="/"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24160f"><title>Cable Street Raiders | Admin</title><link rel="icon" href="./icons/icon-192.png">
+<html lang="en"><head><meta charset="utf-8"><base href="/"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24160f"><title>Cable Street Raiders | Guild Hall Administration</title><link rel="icon" href="./icons/icon-192.png">
 <style>
 :root{
  color-scheme:dark;--wood:#24160f;--wood-dark:#110d0b;--wood-mid:#362218;
@@ -122,14 +122,74 @@ footer{text-align:center;margin-top:34px;padding:24px 0;border-top:2px solid #8b
  .raids{grid-template-columns:1fr;gap:8px}.raid{min-height:52px}.panel{padding:17px}
  .statgrid{gap:8px}.stat{padding:13px 7px}.guild-ribbon{letter-spacing:.09em}}
 @media(prefers-reduced-motion:no-preference){.btn,.raid,.nav a{transition:filter .15s,transform .15s}.raid:hover{transform:translateY(-2px)}}
+
+/* Guild Hall Tavern illustrated dashboard */
+:root{--guild-paper:#ecd3a3;--guild-paper-light:#fbebc9;--guild-ink:#3b2415;--guild-copper:#a56f35}
+body{background:radial-gradient(ellipse at 50% 0,#65432d80,transparent 640px),repeating-linear-gradient(90deg,#140c09 0 43px,#22150d 44px 121px,#1c110b 122px 129px);background-attachment:fixed}
+.shell{max-width:1460px;padding-top:12px}
+.top{min-height:230px;padding:27px clamp(15px,3vw,40px);margin-bottom:0;align-items:flex-start;background:#24150f url('./guild-hall-scene.svg') center 40%/cover no-repeat;border:7px ridge #78522e;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 10px 24px #070403a8,inset 0 0 0 2px #c38d51}
+.brand{font-size:clamp(23px,3.8vw,52px);line-height:1.04;max-width:600px;letter-spacing:.025em;display:inline-block;padding:16px 27px;background:linear-gradient(135deg,#422719eb,#150e0bf5);border:7px ridge #b58b4f;border-radius:42% 42% 15px 15px / 18px 18px 12px 12px;box-shadow:0 8px 0 #120b07,0 14px 28px #060302dd;text-align:center;text-shadow:0 2px 3px #0e0703,0 0 13px #d3974f}
+.brand small{font-size:12px;letter-spacing:.16em;margin-top:8px;color:#ffe0a2}
+.nav{margin-top:20px}
+.nav a{border:3px ridge #9c7139;background:linear-gradient(#55331e,#23150c);font-family:Georgia,serif;font-size:15px}
+.guild-ribbon{display:none}
+.ledger-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(245px,1fr);gap:18px;background:linear-gradient(90deg,#29180f,#4a2d18 9%,#1d110a 97%);border:7px ridge #976b3f;border-top:0;padding:20px;align-items:start}
+.ledger-column,.ledger-sidebar{min-width:0}
+.ledger-column>.hero{margin:0;padding:27px 30px 22px;min-height:210px;border:0;border-radius:7px 7px 0 0;box-shadow:inset 0 0 0 3px #b18c52;background-color:var(--guild-paper);background-image:radial-gradient(ellipse at 30% 10%,#fff5d8 0%,transparent 65%),url('./guild-map.svg');background-size:cover,45% auto;background-position:center,right 30%;background-repeat:no-repeat;color:var(--guild-ink);isolation:initial}
+.ledger-column>.hero:before{display:none}.ledger-column>.hero:after{inset:10px;border-color:#a8844c}
+.ledger-column>.hero .eyebrow{background:#c9a46c77;color:#6b4828;border:1px solid #a87b45;font-size:10px}
+.ledger-column>.hero h1{font-size:clamp(34px,4.6vw,57px);color:#4a2a14;text-shadow:none}
+.ledger-column>.hero p{color:#51351f;font-size:16px;line-height:1.55;max-width:550px}
+.ledger-column>.hero strong{color:#7d3b1a}
+.ledger-column>.hero .hero-crest{display:none}
+.ledger-column>.raids{margin:0;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-left:3px solid #ae824a;border-right:3px solid #ae824a}
+.ledger-column>.raids .raid{border-radius:0;min-height:62px;border:2px solid #8e6335;background:linear-gradient(#4a2c17,#21150f);box-shadow:inset 0 1px #be88587f;color:#f5dcad}
+.ledger-column>.raids .raid[aria-pressed=true]{background:linear-gradient(#99451c,#5a240f);border-color:#e2af55;box-shadow:inset 0 0 0 2px #d9a14d,0 0 14px #f7a94b6e;z-index:1}
+.ledger-column>.statgrid{margin:0;padding:14px 11px;background:#d1b587;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;border-inline:3px solid #ab814c}
+.ledger-column .stat{padding:10px;border:1px solid #ac8455;background:#f2deb6;box-shadow:none;text-align:center}
+.ledger-column .stat strong{font-size:26px;color:#58331a}
+.ledger-column .stat span{font-size:10px;color:#715537}
+.ledger-column>.panel{margin:0;border:3px solid #b98f54;border-radius:0;padding:20px;background:linear-gradient(142deg,#f9eac7,#dec393);color:var(--guild-ink);box-shadow:inset 0 0 18px #956b2c36}
+.ledger-column>.panel h2{color:#432714;font-size:29px;font-variant:small-caps}
+.ledger-column>.panel .eyebrow{color:#7e4c27}
+.ledger-column>.panel .muted{color:#66503a}
+.ledger-column>.panel table{background:#f8e6c6}
+.ledger-column>.panel th{background:linear-gradient(#785034,#4c2b1d);color:#ffe0a5}
+.ledger-column>.panel td{border-color:#c6a575}
+.ledger-column>.panel tbody tr:nth-child(even){background:#ebd1a5}
+.ledger-column>.panel .tablewrap{border-color:#9c7242}
+.ledger-column>.panel .search{background:#fff0d0;color:#3c2413;border:2px solid #9a6e3f}
+.ledger-sidebar{display:flex;flex-direction:column;gap:16px}
+.guild-crest{position:relative;min-height:250px;padding:17px 10px 22px;text-align:center;background:radial-gradient(circle at center,#67402f,#22150e 72%);border:5px ridge #9d7745;box-shadow:inset 0 0 0 3px #25140d,0 8px 18px #0c0806a8}
+.guild-crest-emblem{display:grid;place-items:center;position:relative;margin:8px auto 10px;width:150px;height:165px;border:8px ridge #b58c52;border-radius:36% 36% 48% 48%;background:radial-gradient(circle at 50% 30%,#5f4372,#2a1839);box-shadow:0 0 0 6px #392211,0 7px 17px #060403a1;color:#f6cb75;font-size:77px;text-shadow:0 3px 4px #150b0a}
+.guild-crest-emblem:before{content:'❧';position:absolute;left:2px;bottom:2px;color:#ddba76;font-size:35px}
+.guild-crest-emblem:after{content:'❧';position:absolute;right:2px;bottom:2px;color:#ddba76;font-size:35px;transform:scaleX(-1)}
+.guild-crest-title{display:inline-block;background:linear-gradient(#edd0a0,#ab7d40);border:2px solid #613b1c;color:#432414;font-weight:bold;font-size:21px;padding:8px 16px;transform:rotate(-2deg);box-shadow:0 4px 8px #0008}
+.guild-side-panel{background:linear-gradient(135deg,#ffecc7,#d4ad77);border:7px ridge #8e643a;border-radius:4px;padding:16px;color:#462916;box-shadow:0 8px 17px #090503a1}
+.guild-side-panel h3{margin:0 0 13px;font-size:24px;color:#48240e;text-align:center}
+.guild-side-panel p{color:#523a23;font-size:13px;line-height:1.6}
+.guild-side-panel ol{list-style:none;padding:0;margin:0}
+.guild-side-panel li{padding:10px 2px;border-bottom:1px solid #b99563;font:13px/1.5 system-ui,sans-serif;color:#4f331d}
+.guild-side-panel li strong{font-family:Georgia,serif;color:#4b2512;font-size:15px}
+.guild-map{min-height:210px;border:7px ridge #85592e;background:#d9b979 url('./guild-map.svg') center/cover no-repeat;box-shadow:0 7px 13px #0009;transform:rotate(-1deg)}
+.panel#manage,.panel#adminAuth,.panel:has(> #mode){margin:0 20px 20px}
+.panel#manage{background:linear-gradient(125deg,#473020,#21170f);border:4px ridge #b78a54}
+.danger-zone{border-color:#bc6452;background:linear-gradient(135deg,#51261d,#28130e)}
+.danger-zone>summary{color:#ffd2af}
+.danger-button{border:2px ridge #e4a286;background:linear-gradient(#912f26,#551a16);color:#ffe9d7}
+.danger-button:hover{filter:brightness(1.15)}
+.danger-zone select,.danger-zone input{max-width:100%}
+footer{padding:25px 10px}
+@media(max-width:950px){.ledger-layout{grid-template-columns:1fr;padding:12px}.ledger-sidebar{display:grid;grid-template-columns:1fr 1fr}.guild-crest{min-height:220px}.guild-map{grid-column:span 2}.top{min-height:190px}}
+@media(max-width:650px){.top{min-height:160px;padding:13px}.brand{font-size:27px;padding:12px}.nav{margin-top:5px}.ledger-layout{padding:8px}.ledger-column>.hero{padding:18px;background-size:cover,70% auto;background-position:center,right bottom}.ledger-column>.hero p{font-size:14px}.ledger-column>.raids .raid{font-size:13px;padding:10px 4px;min-height:56px}.ledger-column>.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ledger-column>.panel{padding:14px}.ledger-sidebar{display:flex}.guild-map{min-height:150px}.panel#manage,.panel#adminAuth,.panel:has(> #mode){margin:0 6px 12px}}
 </style></head>
 <body><div class="shell"><header class="top"><a class="brand" href="./raiders.html">⚔ CABLE STREET RAIDERS <small>THE GUILD HALL · PIDGEON POINTS LEDGER</small></a><nav class="nav"><a class="current" href="./raiders.html">⚔ Public Raiders</a><a href="./index.html">📖 Cable Street Lore</a></nav></header>
-<section class="hero" aria-labelledby="guildHeroTitle"><div class="hero-inner"><div class="eyebrow">✦ Welcome to the Guild Hall ✦</div><h1 id="guildHeroTitle">Pidgeon Points</h1><p>Pull up a chair by the hearth and consult the guild ledger. Each weekly soft reservation earns <strong>+5 points for that character and item</strong>. When loot is awarded, <strong>only that exact character–item balance in that raid</strong> returns to zero. Your other prizes and raids keep their points.</p></div><div class="hero-crest" aria-hidden="true">⚔</div></section><div class="guild-ribbon" aria-hidden="true"><span>✦ Honor</span><span>✦ Treasure</span><span>✦ Adventure</span></div>
+<div class="ledger-layout"><main class="ledger-column" aria-label="Guild ledger"><section class="hero" aria-labelledby="guildHeroTitle"><div class="hero-inner"><div class="eyebrow">✦ Welcome to the Guild Hall ✦</div><h1 id="guildHeroTitle">Pidgeon Points</h1><p>Pull up a chair by the hearth and consult the guild ledger. Each weekly soft reservation earns <strong>+5 points for that character and item</strong>. When loot is awarded, <strong>only that exact character–item balance in that raid</strong> returns to zero. Your other prizes and raids keep their points.</p></div><div class="hero-crest" aria-hidden="true">⚔</div></section><div class="guild-ribbon" aria-hidden="true"><span>✦ Honor</span><span>✦ Treasure</span><span>✦ Adventure</span></div>
 <nav class="raids" aria-label="Choose a raid"><button class="raid" data-raid="Onyxia" aria-pressed="true">Onyxia</button><button class="raid" data-raid="Barrows Deep" aria-pressed="false">Barrows Deep</button><button class="raid" data-raid="Mount Hyjal" aria-pressed="false">Mount Hyjal</button></nav>
 <section class="statgrid"><div class="stat"><strong id="playersStat">0</strong><span>Characters with history</span></div><div class="stat"><strong id="pointsStat">0</strong><span>Current points total</span></div><div class="stat"><strong id="lootStat">0</strong><span>Items awarded</span></div><div class="stat"><strong id="weeksStat">0</strong><span>Reservation weeks</span></div></section>
 <section class="panel"><div class="toolbar"><div><div class="eyebrow">✦ Guild Ledger · Current Standings</div><h2 id="raidTitle">Onyxia</h2></div><input id="search" class="search" type="search" placeholder="Search character or item…" aria-label="Search characters and items"></div><p class="muted">Each row is a character + item balance. Search character or item names; expand a character row to see its history for that item.</p><div class="tablewrap"><table><thead><tr><th>Character</th><th>Item</th><th>Pidgeon points</th><th>Reservations</th><th>Loot received</th><th>Most recent activity</th></tr></thead><tbody id="standings"></tbody></table></div><div id="emptyStandings" class="empty" hidden>No records yet for this raid. Import a reservation or loot file below.</div></section>
 <section class="panel"><div class="eyebrow">✦ Treasury Records · Loot History</div><h2>Awarded Items</h2><p class="muted">Search above also filters this loot history.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Character</th><th>Item</th><th>Points after award</th></tr></thead><tbody id="lootRows"></tbody></table></div><div class="empty" id="emptyLoot" hidden>No matching loot records.</div></section>
-<section class="panel"><div class="notice" id="mode">Checking data connection…</div><p class="muted" id="sync" role="status"></p><p class="muted" id="publicStatus" role="status"></p></section>
+</main><aside class="ledger-sidebar" aria-label="Guild information"><div class="guild-crest"><div class="guild-crest-emblem" aria-hidden="true">🕊</div><div class="guild-crest-title">Cable Street Raiders</div></div><div class="guild-side-panel"><h3>✦ Recent Records</h3><ol id="recentUpdates"><li>Awaiting guild ledger updates</li></ol><p>Each raid keeps its own character and item points.</p></div><div class="guild-map" role="img" aria-label="Decorative parchment map of the guild's adventures"></div></aside></div><section class="panel"><div class="notice" id="mode">Checking data connection…</div><p class="muted" id="sync" role="status"></p><p class="muted" id="publicStatus" role="status"></p></section>
 <section class="panel" id="adminAuth" hidden><div class="eyebrow">✦ Guild Officers Only</div><h2>Raiders administrator</h2><form id="loginForm" class="formgrid"><label>Email<input id="adminEmail" type="email" autocomplete="username" required></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label><button id="loginBtn" class="btn primary" type="submit">Sign in</button></form><div id="signedIn" hidden><p id="signedInMessage" class="muted"></p><button class="btn" id="logoutBtn" type="button">Sign out</button></div></section>
 <section class="panel" id="manage"><div class="eyebrow">✦ Guild Quartermaster · Raiders Administration</div><h2>Weekly imports</h2><div id="adminTools"><details><summary>Import Softres.it reservations (+5 per character and item)</summary><p class="muted">Upload the original Softres.it CSV export. The importer will detect common character and item columns, ignore unrelated data, and show a preview. If it cannot recognize the columns, select them manually before importing. Each unique character and reserved item earns +5 once per raid week.</p><div class="formgrid"><label>Raid week / date<input type="date" id="reserveDate"></label><label>Softres CSV file<input type="file" id="reserveFile" accept=".csv,.txt,text/csv,text/plain"></label></div><div id="reservePreview" class="muted" aria-live="polite">Select a file to preview it before importing.</div><div id="reserveMapping" aria-label="CSV column mapping" class="csv-column-mapping"></div><button id="reserveApply" class="btn primary" disabled>Confirm +5 points import</button></details>
 <details><summary>Import awarded loot (reset only the awarded item)</summary><p class="muted">Upload the original loot CSV. The importer detects character, item, and optional date columns, or lets you select them if the headers differ. Date is optional if selected below. Import events are applied in chronological order across reservations and awards. Each loot award resets only the recipient’s points for that specific item in this raid.</p><div class="formgrid"><label>Default loot award date<input type="date" id="lootDate"></label><label>Loot CSV file<input type="file" id="lootFile" accept=".csv,.txt,text/csv,text/plain"></label></div><div id="lootPreview" class="muted" aria-live="polite">Select a file to preview it before importing.</div><div id="lootMapping" aria-label="CSV column mapping" class="csv-column-mapping"></div><button id="lootApply" class="btn primary" disabled>Confirm loot awards import</button></details>
